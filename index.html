@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Service Tools - Premium Cutting Tools Retailer. End mills, drill bits, carbide inserts, reamers, and threading taps.">
+  <title>Service Tools | Premium Cutting Tools</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="navbar-brand" data-page="home">
+    <svg viewBox="0 0 36 36" fill="none"><rect x="2" y="6" width="8" height="24" rx="2" fill="#e50914"/><rect x="14" y="2" width="8" height="32" rx="2" fill="#f5c518"/><rect x="26" y="10" width="8" height="20" rx="2" fill="#46d369"/></svg>
+    SERVICE TOOLS
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#" data-page="home" data-i18n="nav.about" class="active">About Us</a>
+    <a href="#" data-page="products" data-i18n="nav.products">Products</a>
+    <a href="#" data-page="industries" data-i18n="nav.industries">Industries</a>
+    <a href="#" data-page="support" data-i18n="nav.support">Support</a>
+    <a href="#" data-page="contact" data-i18n="nav.contact">Contact Us</a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-selector">
+      <button class="lang-btn" id="langBtn">🌐 EN ▾</button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button data-lang="en" class="active">🇬🇧 English</button>
+        <button data-lang="th">🇹🇭 ไทย</button>
+        <button data-lang="zh">🇨🇳 中文</button>
+        <button data-lang="ja">🇯🇵 日本語</button>
+      </div>
+    </div>
+    <button class="admin-btn" id="adminNavBtn" data-i18n="nav.admin">Admin</button>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+</nav>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" id="loginClose">✕</button>
+    <h2 data-i18n="admin.loginTitle">Admin Login</h2>
+    <p data-i18n="admin.loginDesc">Enter credentials to manage products</p>
+    <form id="loginForm">
+      <div class="form-group">
+        <label data-i18n="admin.username">Username</label>
+        <input type="text" id="loginUser" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label data-i18n="admin.password">Password</label>
+        <input type="password" id="loginPass" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center" data-i18n="admin.login">Sign In</button>
+      <p class="error-msg" id="loginError" data-i18n="admin.error">Invalid username or password</p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== PRODUCT DETAIL MODAL ===== -->
+<div class="product-modal-overlay" id="productModal" onclick="if(event.target===this)closeProductModal()">
+  <div class="product-modal" style="position:relative">
+    <button class="product-modal-close" onclick="closeProductModal()">✕</button>
+    <img class="product-modal-img" id="pmImg" src="" alt="Product">
+    <div class="product-modal-body">
+      <h2 id="pmTitle"></h2>
+      <p id="pmDesc"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE: HOME / ABOUT US ===== -->
+<section class="page-section active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg" style="background-image:url('images/hero_banner.png')"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-content">
+      <div class="hero-badge" data-i18n="hero.badge">Premium Cutting Tools</div>
+      <h1 data-i18n="hero.title">Precision Tools for Modern Manufacturing</h1>
+      <p data-i18n="hero.desc">Discover our extensive range of high-performance cutting tools engineered for excellence.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" data-page="products" data-i18n="hero.btnProducts">▶ Explore Products</button>
+        <button class="btn-secondary" data-page="contact" data-i18n="hero.btnContact">Contact Us</button>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header">
+      <h2 data-i18n="about.title">About Us</h2>
+      <p data-i18n="about.subtitle">Your trusted partner in precision cutting tools since 2010</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.8;margin-bottom:16px" data-i18n="about.p1">Service Tools is a leading retailer of premium cutting tools...</p>
+        <p style="color:var(--text-secondary);font-size:1.05rem;line-height:1.8" data-i18n="about.p2">Our commitment to quality and customer satisfaction...</p>
+      </div>
+      <div>
+        <div class="about-img">
+          <img src="images/hero_banner.png" alt="About Service Tools">
+        </div>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="number">15+</div><div class="label" data-i18n="about.stats.exp">Years Experience</div></div>
+      <div class="stat-card"><div class="number">2,500+</div><div class="label" data-i18n="about.stats.products">Products</div></div>
+      <div class="stat-card"><div class="number">1,200+</div><div class="label" data-i18n="about.stats.customers">Happy Customers</div></div>
+      <div class="stat-card"><div class="number">50+</div><div class="label" data-i18n="about.stats.brands">Partner Brands</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGE: PRODUCTS ===== -->
+<section class="page-section" id="page-products">
+  <div class="section" style="padding-top:120px">
+    <div class="section-header">
+      <h2 data-i18n="products.title">Products</h2>
+      <p data-i18n="products.subtitle">Browse our premium selection of cutting tools</p>
+    </div>
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+      <h3>🔧 <span data-i18n="admin.panel">Product Management</span></h3>
+      <form id="addProductForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="admin.prodName">Product Name</label>
+            <input type="text" id="prodName" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="admin.prodCategory">Category</label>
+            <select id="prodCategory" required>
+              <option value="endmills" data-i18n="products.endmills">End Mills</option>
+              <option value="drillbits" data-i18n="products.drillbits">Drill Bits</option>
+              <option value="inserts" data-i18n="products.inserts">Carbide Inserts</option>
+              <option value="reamers" data-i18n="products.reamers">Reamers</option>
+              <option value="taps" data-i18n="products.taps">Threading Taps</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="admin.prodDesc">Description</label>
+          <textarea id="prodDesc" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label data-i18n="admin.prodImage">Product Image</label>
+          <div class="file-upload" id="uploadArea">
+            <input type="file" id="productImageInput" accept="image/*">
+            <div class="icon">📷</div>
+            <p data-i18n="admin.uploadText">Click to upload image</p>
+            <img class="preview" id="imagePreview" style="display:none" alt="Preview">
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" data-i18n="admin.addBtn">Add Product</button>
+      </form>
+    </div>
+    <!-- Category Filter -->
+    <div class="category-tags">
+      <button class="category-tag active" data-cat="all" data-i18n="products.all">All</button>
+      <button class="category-tag" data-cat="endmills" data-i18n="products.endmills">End Mills</button>
+      <button class="category-tag" data-cat="drillbits" data-i18n="products.drillbits">Drill Bits</button>
+      <button class="category-tag" data-cat="inserts" data-i18n="products.inserts">Carbide Inserts</button>
+      <button class="category-tag" data-cat="reamers" data-i18n="products.reamers">Reamers</button>
+      <button class="category-tag" data-cat="taps" data-i18n="products.taps">Threading Taps</button>
+    </div>
+    <!-- Product Grid -->
+    <div class="product-row" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ===== PAGE: INDUSTRIES ===== -->
+<section class="page-section" id="page-industries">
+  <div class="section" style="padding-top:120px">
+    <div class="section-header">
+      <h2 data-i18n="industries.title">Industries</h2>
+      <p data-i18n="industries.subtitle">Serving diverse manufacturing sectors worldwide</p>
+    </div>
+    <div class="industries-grid" id="industriesGrid"></div>
+  </div>
+</section>
+
+<!-- ===== PAGE: SUPPORT ===== -->
+<section class="page-section" id="page-support">
+  <div class="section" style="padding-top:120px">
+    <div class="section-header">
+      <h2 data-i18n="support.title">Support</h2>
+      <p data-i18n="support.subtitle">We're here to help you succeed</p>
+    </div>
+    <div class="support-grid" id="supportGrid"></div>
+  </div>
+</section>
+
+<!-- ===== PAGE: CONTACT US ===== -->
+<section class="page-section" id="page-contact">
+  <div class="section" style="padding-top:120px">
+    <div class="section-header">
+      <h2 data-i18n="contact.title">Contact Us</h2>
+      <p data-i18n="contact.subtitle">Get in touch with our team</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-form">
+        <form onsubmit="event.preventDefault();showToast('Message sent!')">
+          <div class="form-group">
+            <label data-i18n="contact.form.name">Your Name</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="contact.form.email">Email Address</label>
+            <input type="email" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="contact.form.subject">Subject</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="contact.form.message">Your Message</label>
+            <textarea rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="contact.form.send">Send Message</button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <div class="contact-info-card">
+          <div class="icon">📍</div>
+          <div><h4 data-i18n="contact.info.address">Address</h4><p data-i18n="contact.info.addressVal">123 Industrial Road, Bangkok, Thailand 10400</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="icon">📞</div>
+          <div><h4 data-i18n="contact.info.phone">Phone</h4><p data-i18n="contact.info.phoneVal">+66 83 810 8805</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="icon">✉️</div>
+          <div><h4 data-i18n="contact.info.email">Email</h4><p data-i18n="contact.info.emailVal">info@servicetools.com</p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="icon">🕐</div>
+          <div><h4 data-i18n="contact.info.hours">Business Hours</h4><p data-i18n="contact.info.hoursVal">Mon - Sat: 8:00 AM - 6:00 PM</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">SERVICE TOOLS</div>
+      <p class="footer-desc" data-i18n="footer.desc">Your trusted partner for premium cutting tools and machining solutions.</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+      <ul>
+        <li><a href="#" data-page="home" data-i18n="nav.about">About Us</a></li>
+        <li><a href="#" data-page="products" data-i18n="nav.products">Products</a></li>
+        <li><a href="#" data-page="industries" data-i18n="nav.industries">Industries</a></li>
+        <li><a href="#" data-page="support" data-i18n="nav.support">Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.contactInfo">Contact</h4>
+      <ul>
+        <li><a href="#">info@servicetools.com</a></li>
+        <li><a href="#">+66 83 810 8805</a></li>
+        <li><a href="#">Bangkok, Thailand</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.followUs">Follow Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Line</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.rights">© 2026 Service Tools. All rights reserved.</span>
+    <span>Powered by Service Tools</span>
+  </div>
+</footer>
+
+<script src="translations.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
